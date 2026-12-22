@@ -22,8 +22,8 @@ public:
 
         for(ListNode* i : lists) if(i) pq.push(i);
 
-        ListNode dummy(0);
-        ListNode *tail = &dummy;
+        ListNode *dummy = new ListNode(0);
+        ListNode *tail = dummy;
 
         while(!pq.empty()) {
             tail->next = pq.top();
@@ -33,7 +33,7 @@ public:
             if(tail->next) pq.push(tail->next);
         }
 
-        return dummy.next;
+        return dummy->next;
     }
 };
 
