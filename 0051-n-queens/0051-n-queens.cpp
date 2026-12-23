@@ -2,23 +2,16 @@ class Solution {
 public:
 
     bool check(vector<vector<int>> &ans, int i, int j, int n){
-        int sum = 0;
-        for(int k = 0; k < n; k++){
-            sum += ans[k][j];
-            if(sum > 1) return false;
+        for(int k = 0; k < i; k++){
+            if(ans[k][j]) return false;
         }
 
-        sum = 0;
-        for(int k = max(-i, -j); k < 0; k++){
-            sum += ans[i+k][j+k];
-            if(sum > 0) return false;
+        for(int k = 1; k <= min(i, j); k++){
+            if(ans[i-k][j-k]) return false;
         }
 
-        sum = 0;
         for(int k = 1; k <= min(i, n-1-j); k++){
-        // for(int k = max(-i, -n+1+j); k < min(n-i, j); k++){
-            sum += ans[i-k][j+k];
-            if(sum > 0) return false;
+            if(ans[i-k][j+k]) return false;
         }
 
         return true;
@@ -26,36 +19,31 @@ public:
 
     void solve(vector<vector<int>> &ans, int i, int n, vector<vector<string>> &store){
         // base case
-        if(i == n-1){
-            for(int k = 0; k < n; k++){
-                ans[i][k] = 1;
+        if(i == n){
+            vector<string> temp;
 
-                if(check(ans, i, k, n)){
-                    vector<string> temp;
+            for(int u = 0; u < n; u++){
+                string str = "";
 
-                    for(int u = 0; u < n; u++){
-                        string str = "";
-
-                        for(int v = 0; v < n; v++){
-                            str += ans[u][v] ? "Q" : ".";
-                        }
-                        temp.push_back(str);
-                    }
-                    store.push_back(temp);
+                for(int v = 0; v < n; v++){
+                    str += ans[u][v] ? 'Q' : '.';
                 }
 
-                ans[i][k] = 0;
+                temp.push_back(str);
             }
+
+            store.push_back(temp);
             return;
         }
 
 
+
         for(int k = 0; k < n; k++){
-            ans[i][k] = 1;
             if(check(ans, i, k, n)){
+                ans[i][k] = 1;
                 solve(ans, i+1, n, store);
+                ans[i][k] = 0; 
             }
-            ans[i][k] = 0;
         }
     }
 
